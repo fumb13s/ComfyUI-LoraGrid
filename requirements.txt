@@ -1,0 +1,5 @@
+InquirerPy>=0.3.4
+PyYAML>=6.0
+Pillow>=10.0
+requests>=2.31
+websocket-client>=1.6

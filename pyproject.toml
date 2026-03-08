@@ -1,0 +1,17 @@
+[project]
+name = "comfyui-lora-grid"
+version = "0.1.0"
+description = "LoRA grid search automation for ComfyUI"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = [
+    "InquirerPy>=0.3.4",
+    "PyYAML>=6.0",
+    "Pillow>=10.0",
+    "requests>=2.31",
+    "websocket-client>=1.6",
+]
+
+[project.scripts]
+lora-grid-config = "lora_grid.config_generator:main"
+lora-grid-run = "lora_grid.grid_runner:main"
