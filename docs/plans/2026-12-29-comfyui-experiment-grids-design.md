@@ -125,7 +125,6 @@ dimensions:
 prompts:
   studio: "Studio lighting, brushed bronze and a neutral grey background."
   illustration: "Graphic illustration, fine ink lines and flat colors."
-view: {rows: steps, columns: denoise, output: paint}
 ```
 
 The example has 24 cells. The source snapshot contains the fixed graph,
@@ -263,8 +262,17 @@ JavaScript for offline viewing. Show the estimated export size and let the
 user choose full resolution or thumbnails. Offline viewing requires no
 ComfyUI process. Queue and canvas actions belong to the live page.
 
-- Pick any two distinct dimensions for rows and columns. Use selectors for
-  every remaining dimension, including seed and prompt. Allow a single row
+- The user chooses **Rows** and **Columns** at runtime in the HTML explorer.
+  Both dropdowns list the available dimensions, including seed and prompt.
+  Allow any two distinct dimensions and provide a **Swap axes** button.
+  Axis choices are optional viewer preferences. No choice is required to
+  define or start an experiment.
+- Allow changes while jobs run, after completion and in offline exports
+  for the dimensions included in the export. Redraw from existing data
+  without submitting jobs, changing queue order or creating a revision.
+  For example, switch from steps × denoise to seed × denoise and keep
+  the selected cell's step count as the new steps filter.
+- Use selectors for every remaining dimension. Allow a single row
   for a one-dimensional sweep. Preserve numeric ordering and declared file
   order. Keep incompatible, missing, queued, failed and complete cells in
   their proper positions with text labels.
@@ -319,7 +327,9 @@ behavior. Keep old generated sheets readable as static files.
    output, cancellation, stale files and a crash between submission and
    receipt. Confirm that paint and layer both survive, retry is explicit
    when uncertain and existing YAML still runs.
-3. **Explorer and extension.** Test axis swaps, next seed and prompt, linked
+3. **Explorer and extension.** Start a run without axis choices. Change
+   both axes during generation and again offline. Verify the selected cell
+   stays in view and the queue is unchanged. Test swaps, next seed and prompt, linked
    crops, pinning, output switching, keyboard focus, live completion and
    opening the exported file offline. Confirm that loading a result recovers
    the effective settings and that ordinary Run still randomizes.
